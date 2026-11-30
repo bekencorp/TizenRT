@@ -72,9 +72,6 @@
 #ifdef CONFIG_SCHED_WORKQUEUE
 #include <tinyara/wqueue.h>
 #endif
-#ifdef CONFIG_LOGM
-#include <tinyara/logm.h>
-#endif
 #ifdef CONFIG_SCHED_CPULOAD
 #include <tinyara/cpuload.h>
 #endif
@@ -90,8 +87,8 @@
 #ifdef CONFIG_PM
 #include <tinyara/pm/pm.h>
 #endif
-#ifdef CONFIG_TASK_MANAGER
-#include <tinyara/task_manager_drv.h>
+#ifdef CONFIG_HEALTH_MONITOR
+#include <tinyara/health_monitor.h>
 #endif
 #include "init/init.h"
 #ifdef CONFIG_PAGING
@@ -304,8 +301,9 @@ static inline void os_do_appstart(void)
 	cpuload_initialize();
 #endif
 
-#ifdef CONFIG_TASK_MANAGER
-	task_manager_drv_register();
+#ifdef CONFIG_HEALTH_MONITOR
+	health_monitor_register();
+	health_monitor_initialize();
 #endif
 
 #ifdef CONFIG_MESSAGING_IPC
@@ -510,10 +508,6 @@ int os_bringup(void)
 	 */
 
 	os_workqueues();
-
-#ifdef CONFIG_LOGM
-	logm_start();
-#endif
 
 	/* Once the operating system has been initialized, the system must be
 	 * started by spawning the user initialization thread of execution.  This

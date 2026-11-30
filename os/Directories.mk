@@ -241,13 +241,6 @@ KERNDEPDIRS += compression
 endif
 CLEANDIRS += compression tools/compression
 
-# Add Crypto Module
-
-ifeq ($(CONFIG_CRYPTO),y)
-KERNDEPDIRS += crypto
-endif
-CLEANDIRS += crypto
-
 # Add networking directories to KERNDEPDIRS and CLEANDIRS
 
 ifeq ($(CONFIG_NET),y)
@@ -261,13 +254,6 @@ ifeq ($(CONFIG_PM),y)
 KERNDEPDIRS += pm
 endif
 CLEANDIRS += pm
-
-# Add Logger Module
-
-ifeq ($(CONFIG_LOGM),y)
-KERNDEPDIRS += logm
-endif
-CLEANDIRS += logm
 
 ifeq ($(CONFIG_SE),y)
 KERNDEPDIRS += se
